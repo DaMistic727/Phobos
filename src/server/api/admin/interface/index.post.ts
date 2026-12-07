@@ -39,6 +39,7 @@ export default definePermissionEventHandler(
     }
 
     await Database.interfaces.update(data);
+    PhobosPackage.invalidate();
 
     const egressChanged = data.egressMode !== prev.egressMode;
     try {
@@ -62,8 +63,6 @@ export default definePermissionEventHandler(
     if (publicIpChanged) {
       await Obfuscator.applyAll();
     }
-
-    PhobosPackage.invalidate();
 
     return { success: true };
   }
